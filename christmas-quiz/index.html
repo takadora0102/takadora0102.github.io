@@ -580,7 +580,7 @@
           <div class="choices">
             <button class="choice" type="button" data-answer="suki">すき</button>
             <button class="choice" type="button" data-answer="daisuki">だいすき</button>
-            <button class="choice" type="button" data-answer="meccha">めっちゃすき</button>
+            <button class="choice" type="button" data-answer="meccha">だいだいだいすき🫶</button>
           </div>
           <p class="feedback" id="fb-q2" aria-live="polite"></p>
         </div>
@@ -879,11 +879,11 @@
             var ans = btn.getAttribute("data-answer");
             if (ans === "meccha") {
               btn.classList.add("correct");
-              pass("fb-q2", "step-q3", "正解！めっちゃすきです。");
+              pass("fb-q2", "step-q3", "正解！だいだいだいすき🫶");
             } else if (ans === "suki") {
-              fail("card-q2", "fb-q2", "すき、だけ？もっと上があるはず。", "💕私めっちゃ愛されてる💕");
+              fail("card-q2", "fb-q2", "すき、だけ？もっと上があるはず。", "私のことすき？");
             } else if (ans === "daisuki") {
-              fail("card-q2", "fb-q2", "だいすき、でもまだ足りないかも。", "✨私モテモテだ✨");
+              fail("card-q2", "fb-q2", "だいすき、でもまだ足りないかも。", "私のことすき？");
             }
           });
         });
@@ -895,9 +895,9 @@
               btn.classList.add("correct");
               pass("fb-q3", "step-final", "正解！ぼくもだいすき。");
             } else if (ans === "futsu") {
-              fail("card-q3", "fb-q3", "ふつう…？もう一度選んでみて。", "💖私たかくんのことめっちゃだいすきだよ💖");
+              fail("card-q3", "fb-q3", "ふつう…？もう一度選んでみて。", "たかくん泣かせちゃう😭");
             } else if (ans === "chotto") {
-              fail("card-q3", "fb-q3", "ちょっとだけ…？もう一度選んでみて。", "たかくんはしょんぼりしてるだろうな🥺");
+              fail("card-q3", "fb-q3", "ちょっとだけ…？もう一度選んでみて。", "たかくんさびしいです😔");
             }
           });
         });
