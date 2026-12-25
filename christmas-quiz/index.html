@@ -15,9 +15,9 @@
   .lock { font-size:44px; }
   h1 { font-size:20px; margin:12px 0 6px; }
   p { font-size:14px; color:#9a6380; margin:0 0 20px; line-height:1.7; }
-  input[type="password"] { width:100%; font-size:17px; padding:13px 14px; border:2px solid #f6c3d7;
-    border-radius:14px; outline:none; text-align:center; background:#fff9fb; color:#5b3049; }
-  input[type="password"]:focus { border-color:#e87fa8; }
+  input[type="text"] { width:100%; font-size:17px; padding:13px 14px; border:2px solid #f6c3d7;
+    border-radius:14px; outline:none; text-align:center; background:#fff9fb; color:#5b3049; -webkit-text-security: disc; }
+  input[type="text"]:focus { border-color:#e87fa8; }
   button { width:100%; margin-top:14px; font-size:16px; font-weight:700; padding:13px;
     border:none; border-radius:14px; background:#e7548c; color:#fff; cursor:pointer; }
   button:disabled { opacity:.55; }
@@ -32,7 +32,7 @@
   <h1>ひみつのページ</h1>
   <p>ふたりだけのページだよ。<br>パスワードを入れてね。</p>
   <form id="f">
-    <input type="password" id="pw" autocomplete="current-password" placeholder="パスワード">
+    <input type="text" id="pw" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="パスワード">
     <button type="submit" id="btn">ひらく 💕</button>
     <label class="remember"><input type="checkbox" id="rem"> この端末では次回から省略する</label>
     <div class="err" id="err"></div>
