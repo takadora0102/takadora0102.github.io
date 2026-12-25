@@ -1,949 +1,239 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>クリスマスクイズ</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Shippori+Mincho:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-    </style>
-    <style>
-      :root {
-        --bg: #141114;
-        --bg-deep: #0e0c0e;
-        --card: #fffafd;
-        --card-ink: #2b1a22;
-        --card-sub: #8a5a6d;
-        --red: #ff5c8a;
-        --red-dark: #e8437a;
-        --gold: #ff8fab;
-        --gold-soft: #ffc2d4;
-        --green: #ff8fab;
-        --wheel-bg: #21181f;
-        --wheel-ink: #fff0f5;
-        --wheel-dim: rgba(255, 240, 245, 0.38);
-        --wheel-band: rgba(255, 92, 138, 0.22);
-        --on-bg: #fff5f8;
-        --on-bg-sub: rgba(255, 245, 248, 0.78);
-        --shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      }
-      @media (prefers-color-scheme: light) {
-        :root {
-          --bg: #141114;
-          --bg-deep: #0e0c0e;
-          --on-bg: #fff5f8;
-          --on-bg-sub: rgba(255, 245, 248, 0.78);
-          --wheel-bg: #21181f;
-          --wheel-ink: #fff5f8;
-          --shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-        }
-        body {
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Crect width='220' height='220' fill='%23141114'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(18 22) scale(1.1)' fill='%23ff8fab'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(148 14) scale(0.75)' fill='%23ff5c8a'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(178 96) scale(0.95)' fill='%23ffc2d4'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(42 138) scale(0.7)' fill='%23ff5c8a' fill-opacity='0.9'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(112 158) scale(1)' fill='%23ff8fab'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(96 78) scale(0.55)' fill='%23ffb3c6'/%3E%3Ccircle cx='78' cy='28' r='3.2' fill='%23ffc2d4'/%3E%3Ccircle cx='102' cy='48' r='2' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='58' cy='72' r='2.4' fill='%23ffffff' fill-opacity='0.75'/%3E%3Ccircle cx='132' cy='62' r='3' fill='%23ffafcc'/%3E%3Ccircle cx='202' cy='48' r='2.2' fill='%23ffffff' fill-opacity='0.8'/%3E%3Ccircle cx='16' cy='98' r='2.6' fill='%23ffafcc'/%3E%3Ccircle cx='84' cy='108' r='2' fill='%23ffc2d4'/%3E%3Ccircle cx='148' cy='128' r='2.4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='68' cy='182' r='3' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='188' cy='182' r='2' fill='%23ff8fab'/%3E%3Ccircle cx='22' cy='192' r='2.2' fill='%23ffc2d4'/%3E%3Ccircle cx='204' cy='148' r='3' fill='%23ffc2d4' fill-opacity='0.8'/%3E%3C/svg%3E");
-        }
-      }
-      * { box-sizing: border-box; }
-      html, body { margin: 0; }
-      html {
-        overflow-x: clip;
-        max-width: 100%;
-      }
-      body {
-        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Crect width='220' height='220' fill='%23141114'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(18 22) scale(1.1)' fill='%23ff8fab'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(148 14) scale(0.75)' fill='%23ff5c8a'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(178 96) scale(0.95)' fill='%23ffc2d4'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(42 138) scale(0.7)' fill='%23ff5c8a' fill-opacity='0.9'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(112 158) scale(1)' fill='%23ff8fab'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(96 78) scale(0.55)' fill='%23ffb3c6'/%3E%3Ccircle cx='78' cy='28' r='3.2' fill='%23ffc2d4'/%3E%3Ccircle cx='102' cy='48' r='2' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='58' cy='72' r='2.4' fill='%23ffffff' fill-opacity='0.75'/%3E%3Ccircle cx='132' cy='62' r='3' fill='%23ffafcc'/%3E%3Ccircle cx='202' cy='48' r='2.2' fill='%23ffffff' fill-opacity='0.8'/%3E%3Ccircle cx='16' cy='98' r='2.6' fill='%23ffafcc'/%3E%3Ccircle cx='84' cy='108' r='2' fill='%23ffc2d4'/%3E%3Ccircle cx='148' cy='128' r='2.4' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='68' cy='182' r='3' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='188' cy='182' r='2' fill='%23ff8fab'/%3E%3Ccircle cx='22' cy='192' r='2.2' fill='%23ffc2d4'/%3E%3Ccircle cx='204' cy='148' r='3' fill='%23ffc2d4' fill-opacity='0.8'/%3E%3C/svg%3E");
-        background-size: 220px 220px;
-        background-repeat: repeat;
-        background-color: var(--bg-deep);
-        color: var(--on-bg);
-        min-height: 100dvh;
-        width: 100%;
-        max-width: 100%;
-        overflow-x: clip;
-        position: relative;
-      }
-      #snow {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 1;
-      }
-      main {
-        position: relative;
-        z-index: 2;
-        width: 100%;
-        max-width: 430px;
-        margin: 0 auto;
-        padding: 28px 18px 40px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        overflow-x: clip;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>らぶらぶデート旅行in関西💕</title>
+<style>
+  :root{
+    --pink:#f368a8;
+    --pink-soft:#ffd9e8;
+    --cream:#fff8f3;
+    --ink:#4a3542;
+    --sub:#9a7d8c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:linear-gradient(180deg,#ffeef6 0%,var(--cream) 40%,#fff 100%);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:28px 18px 56px;}
+  header{text-align:center;padding:26px 10px 8px;}
+  .hearts{font-size:15px;letter-spacing:6px;color:var(--pink);}
+  h1{
+    font-size:27px;
+    line-height:1.45;
+    margin:12px 0 6px;
+    color:var(--ink);
+  }
+  h1 .accent{color:var(--pink);}
+  .dates{
+    display:inline-block;
+    background:#fff;
+    border:2px solid var(--pink-soft);
+    border-radius:999px;
+    padding:5px 18px;
+    font-size:15px;
+    font-weight:700;
+    color:var(--pink);
+    margin-top:8px;
+    box-shadow:0 2px 8px rgba(243,104,168,.12);
+  }
+  .intro{
+    text-align:center;
+    font-size:14.5px;
+    color:var(--sub);
+    margin:16px 6px 4px;
+  }
+  .countdown{
+    text-align:center;
+    margin:18px auto 6px;
+    background:#fff;
+    border-radius:18px;
+    padding:14px 10px 12px;
+    box-shadow:0 3px 14px rgba(243,104,168,.13);
+    max-width:340px;
+  }
+  .countdown .num{font-size:34px;font-weight:800;color:var(--pink);line-height:1.1;}
+  .countdown .label{font-size:12.5px;color:var(--sub);}
+  section{margin-top:26px;}
+  h2{
+    font-size:17px;
+    margin-bottom:12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h2::after{content:"";flex:1;border-top:2px dotted var(--pink-soft);}
+  .day{
+    background:#fff;
+    border-radius:18px;
+    padding:16px 16px 12px;
+    margin-bottom:14px;
+    box-shadow:0 3px 14px rgba(74,53,66,.07);
+    border-left:6px solid var(--pink-soft);
+  }
+  .day.usj{border-left-color:var(--pink);}
+  .day-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;}
+  .day-date{font-weight:800;font-size:16.5px;}
+  .day-dow{
+    font-size:12px;font-weight:700;color:#fff;background:var(--pink);
+    border-radius:999px;padding:1px 9px;
+  }
+  .day-title{font-weight:700;font-size:15px;color:var(--pink);}
+  .day ul{list-style:none;}
+  .day li{
+    font-size:14px;
+    padding:5px 0 5px 20px;
+    position:relative;
+    border-bottom:1px dashed #f6e3ec;
+  }
+  .day li:last-child{border-bottom:none;}
+  .day li::before{content:"・";position:absolute;left:4px;color:var(--pink);}
+  .day li b{color:var(--ink);}
+  .time{font-weight:700;color:var(--pink);font-size:13px;margin-right:4px;}
+  .hotel{
+    background:#fff;
+    border-radius:18px;
+    padding:14px 16px;
+    margin-bottom:12px;
+    box-shadow:0 3px 14px rgba(74,53,66,.07);
+  }
+  .hotel .nights{
+    display:inline-block;font-size:12px;font-weight:700;color:#fff;
+    background:var(--pink);border-radius:999px;padding:1px 10px;margin-bottom:5px;
+  }
+  .hotel .name{font-weight:700;font-size:15px;line-height:1.5;}
+  .hotel .meta{font-size:13px;color:var(--sub);}
+  footer{
+    text-align:center;
+    margin-top:36px;
+    font-size:14.5px;
+  }
+  footer .msg{
+    background:#fff;
+    border:2px solid var(--pink-soft);
+    border-radius:18px;
+    padding:18px 16px;
+    box-shadow:0 3px 14px rgba(243,104,168,.12);
+  }
+  footer .sign{margin-top:10px;color:var(--pink);font-weight:700;}
+  .tiny{font-size:11.5px;color:var(--sub);margin-top:18px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hearts">💗 💗 💗</div>
+    <h1>らぶらぶデート旅行<br><span class="accent">in関西</span>💕</h1>
+    <div class="dates">2027年3月17日(水) 〜 20日(土) ・ 3泊4日</div>
+    <p class="intro">はるちゃんとたかくんの、はじめての旅行計画だよ。<br>行き先は大阪・USJ！</p>
+    <div class="countdown">
+      <div class="num" id="cd-num">…</div>
+      <div class="label" id="cd-label">出発まであと何日？</div>
+    </div>
+  </header>
 
-      /* ---------- 共通 ---------- */
-      .step { display: none; width: 100%; }
-      .step.active { display: block; animation: stepIn 0.45s ease both; }
-      @keyframes stepIn {
-        from { opacity: 0; transform: translateY(14px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .progress {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        justify-content: center;
-        margin-bottom: 18px;
-      }
-      .progress .dot {
-        width: 11px; height: 11px; border-radius: 50%;
-        background: transparent;
-        border: 2px solid var(--gold-soft);
-        transition: background 0.3s;
-      }
-      .progress .dot.done { background: var(--gold-soft); }
-      .progress .label {
-        font-size: 0.85rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        color: var(--on-bg-sub);
-        margin-right: 4px;
-      }
-      .card {
-        background: var(--card);
-        color: var(--card-ink);
-        border-radius: 22px;
-        box-shadow: var(--shadow);
-        padding: 30px 22px 26px;
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-      }
-      .card::before {
-        content: "";
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 10px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%231a151a'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(10 12) scale(0.8)' fill='%23ff8fab'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(72 58) scale(0.65)' fill='%23ff5c8a'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(84 8) scale(0.5)' fill='%23ffc2d4'/%3E%3Ccircle cx='52' cy='22' r='2.4' fill='%23ffffff'/%3E%3Ccircle cx='28' cy='58' r='2' fill='%23ffc2d4'/%3E%3Ccircle cx='58' cy='84' r='2.6' fill='%23ffafcc'/%3E%3Ccircle cx='102' cy='92' r='2' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='14' cy='96' r='2.2' fill='%23ffffff' fill-opacity='0.8'/%3E%3C/svg%3E");
-        background-size: 120px 120px;
-      }
-      .q-num {
-        display: inline-block;
-        background: var(--red);
-        color: #fff;
-        font-weight: 800;
-        font-size: 0.85rem;
-        letter-spacing: 0.18em;
-        padding: 5px 14px 5px 17px;
-        border-radius: 999px;
-        margin-bottom: 14px;
-      }
-      .q-text {
-        font-size: 1.45rem;
-        font-weight: 800;
-        line-height: 1.5;
-        margin: 0 0 8px;
-      }
-      .q-hint {
-        color: var(--card-sub);
-        font-size: 0.92rem;
-        margin: 0 0 20px;
-        line-height: 1.6;
-      }
-      .feedback {
-        min-height: 1.6em;
-        margin: 14px 0 0;
-        font-weight: 700;
-        font-size: 0.98rem;
-        color: var(--red);
-        line-height: 1.6;
-      }
-      .feedback.ok { color: #d6336c; }
-      .btn-check {
-        appearance: none;
-        border: none;
-        cursor: pointer;
-        width: 100%;
-        min-height: 54px;
-        margin-top: 16px;
-        border-radius: 999px;
-        background: var(--red);
-        color: #fff;
-        font-family: inherit;
-        font-size: 1.1rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        box-shadow: 0 8px 18px rgba(232, 67, 147, 0.35);
-        transition: transform 0.12s ease, background 0.2s;
-      }
-      .btn-check:active { transform: scale(0.97); background: var(--red-dark); }
-      .shake { animation: shake 0.45s ease; }
-      @keyframes shake {
-        0%, 100% { transform: translateX(0); }
-        20% { transform: translateX(-8px); }
-        40% { transform: translateX(8px); }
-        60% { transform: translateX(-5px); }
-        80% { transform: translateX(5px); }
-      }
+  <section>
+    <h2>🗓 スケジュール</h2>
 
-      /* ---------- 表紙 ---------- */
-      .cover { text-align: center; padding-top: 7dvh; }
-      .cover .cover-heart { width: 58px; height: auto; margin: 0 auto 14px; display: block; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45)); }
-      .cover h1 {
-        font-size: 2.1rem;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        margin: 10px 0 4px;
-        color: var(--on-bg);
-      }
-      .cover .to {
-        font-size: 1.05rem;
-        color: var(--gold-soft);
-        font-weight: 700;
-        letter-spacing: 0.2em;
-        margin: 0 0 18px;
-      }
-      @media (prefers-color-scheme: light) {
-        .cover .to { color: var(--gold-soft); }
-      }
-      .cover p.lead {
-        color: var(--on-bg-sub);
-        line-height: 1.9;
-        font-size: 0.98rem;
-        margin: 0 auto 28px;
-        max-width: 300px;
-      }
-      .btn-start {
-        appearance: none;
-        border: none;
-        cursor: pointer;
-        min-height: 56px;
-        padding: 0 42px;
-        border-radius: 999px;
-        background: var(--red);
-        color: #fff;
-        font-family: inherit;
-        font-size: 1.15rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-        transition: transform 0.12s ease;
-      }
-      .btn-start:active { transform: scale(0.96); }
+    <div class="day">
+      <div class="day-head">
+        <span class="day-date">3/17</span><span class="day-dow">水</span>
+        <span class="day-title">合流＆海遊館の日</span>
+      </div>
+      <ul>
+        <li><span class="time">12:30</span><b>新大阪で合流</b>🚅</li>
+        <li><span class="time">13:00頃</span>パークフロントホテルに荷物を預ける</li>
+        <li><span class="time">午後</span><b>海遊館</b>でお魚デート🐠</li>
+        <li><span class="time">17〜18時</span>ホテルにチェックイン</li>
+      </ul>
+    </div>
 
-      /* ---------- ドラムピッカー ---------- */
-      .dial-box {
-        background: var(--wheel-bg);
-        border-radius: 18px;
-        padding: 16px 8px 14px;
-        box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.45);
-        width: 100%;
-        max-width: 100%;
-        overflow: hidden;
-        /* 縦方向の操作だけを受け付ける */
-        touch-action: pan-y;
-        overscroll-behavior: contain;
-      }
-      .dials {
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 10px;
-        width: 100%;
-        max-width: 100%;
-        flex-wrap: nowrap;
-        touch-action: pan-y;
-      }
-      .dials.digits { gap: 6px; }
-      .dial-unit { display: flex; flex-direction: column; align-items: center; }
-      .dial-unit .unit-label {
-        margin-top: 8px;
-        color: var(--gold-soft);
-        font-weight: 800;
-        font-size: 1rem;
-      }
-      /* Q1：月の2桁と日の2桁のグループ */
-      .dial-pair-wrap {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        flex: 0 0 auto;
-      }
-      .dial-pair {
-        display: flex;
-        gap: 6px;
-        flex-wrap: nowrap;
-      }
-      .dial-pair-wrap .unit-label {
-        margin-top: 8px;
-        color: var(--gold-soft);
-        font-weight: 800;
-        font-size: 1rem;
-      }
-      .dial-sep {
-        align-self: center;
-        color: var(--gold-soft);
-        font-weight: 800;
-        font-size: 1.35rem;
-        padding: 0 1px;
-        transform: translateY(-16px);
-        user-select: none;
-        -webkit-user-select: none;
-      }
-      .dial-help {
-        margin: 12px 4px 0;
-        color: var(--wheel-dim);
-        font-size: 0.82rem;
-        font-weight: 700;
-        line-height: 1.6;
-      }
-      .wheel {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        flex: 0 0 auto;
-        touch-action: pan-y;
-      }
-      .wheel-arrow {
-        appearance: none;
-        border: 1px solid rgba(255, 194, 212, 0.45);
-        background: rgba(255, 255, 255, 0.09);
-        color: var(--gold-soft);
-        cursor: pointer;
-        width: 62px;
-        min-height: 48px;
-        margin: 3px 0;
-        font-size: 1.05rem;
-        line-height: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 12px;
-        touch-action: manipulation;
-        -webkit-tap-highlight-color: transparent;
-        user-select: none;
-        -webkit-user-select: none;
-      }
-      .wheel-arrow:active { background: rgba(255, 255, 255, 0.22); }
-      .dials.digits .wheel-arrow { width: 62px; }
-      .wheel-viewport {
-        --item-h: 60px;
-        position: relative;
-        height: calc(var(--item-h) * 3);
-        width: 62px;
-        overflow: hidden;
-        border-radius: 12px;
-        background: rgba(0, 0, 0, 0.28);
-        touch-action: pan-y;
-        overscroll-behavior: contain;
-        mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
-      }
-      .dials.digits .wheel-viewport { width: 62px; }
-      .wheel-viewport::after {
-        content: "";
-        position: absolute;
-        left: 4px; right: 4px;
-        top: var(--item-h);
-        height: var(--item-h);
-        border-top: 2px solid var(--gold);
-        border-bottom: 2px solid var(--gold);
-        background: var(--wheel-band);
-        border-radius: 8px;
-        pointer-events: none;
-      }
-      .wheel-list {
-        height: 100%;
-        width: 100%;
-        overflow-x: hidden;
-        overflow-y: auto;
-        scroll-snap-type: y mandatory;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        /* スクロールは縦だけ。横方向は一切動かさない */
-        touch-action: pan-y;
-        overscroll-behavior-y: contain;
-      }
-      .wheel-list::-webkit-scrollbar { display: none; }
-      .wheel-pad { height: var(--item-h); }
-      .wheel-item {
-        height: var(--item-h);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        scroll-snap-align: center;
-        font-size: 1.9rem;
-        font-weight: 800;
-        color: var(--wheel-dim);
-        cursor: pointer;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-tap-highlight-color: transparent;
-        touch-action: pan-y;
-        transition: color 0.15s, transform 0.15s;
-        font-variant-numeric: tabular-nums;
-      }
-      .wheel-item.selected {
-        color: var(--wheel-ink);
-        transform: scale(1.14);
-      }
-      @media (max-width: 370px) {
-        .dials.digits { gap: 4px; }
-        .dial-pair { gap: 4px; }
-        .wheel-arrow,
-        .dials.digits .wheel-arrow { width: 54px; }
-        .wheel-viewport,
-        .dials.digits .wheel-viewport { width: 54px; }
-        .wheel-item { font-size: 1.7rem; }
-      }
-      .dial-read {
-        margin-top: 14px;
-        color: var(--on-bg);
-        background: rgba(0, 0, 0, 0.25);
-        display: inline-block;
-        padding: 6px 18px;
-        border-radius: 999px;
-        font-weight: 800;
-        font-size: 1.05rem;
-        letter-spacing: 0.1em;
-        font-variant-numeric: tabular-nums;
-      }
-      .dial-box .dial-read { color: var(--wheel-ink); }
+    <div class="day usj">
+      <div class="day-head">
+        <span class="day-date">3/18</span><span class="day-dow">木</span>
+        <span class="day-title">USJでまる1日あそぶ日🎢</span>
+      </div>
+      <ul>
+        <li><span class="time">終日</span><b>ユニバーサル・スタジオ・ジャパン</b></li>
+        <li>アトラクションもショーも、思いっきり楽しもうね</li>
+        <li>ホテルはUSJの目の前だから、帰りも安心🌙</li>
+      </ul>
+    </div>
 
-      /* ---------- Q2・Q3 選択ボタン ---------- */
-      .choices { display: flex; flex-direction: column; gap: 12px; }
-      .choice {
-        appearance: none;
-        cursor: pointer;
-        font-family: inherit;
-        min-height: 58px;
-        border-radius: 16px;
-        border: 2px solid #eedde3;
-        background: #fff;
-        color: var(--card-ink);
-        font-size: 1.2rem;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        transition: transform 0.12s ease, border-color 0.2s, background 0.2s;
-      }
-      .choice:active { transform: scale(0.97); }
-      .choice.correct {
-        border-color: #ff5c8a;
-        background: #ffe0ea;
-        color: #c2255c;
-      }
+    <div class="day">
+      <div class="day-head">
+        <span class="day-date">3/19</span><span class="day-dow">金</span>
+        <span class="day-title">大阪の街を満喫する日</span>
+      </div>
+      <ul>
+        <li><span class="time">午前</span><b>大阪城</b>🏯</li>
+        <li><span class="time">昼</span>天満でランチ</li>
+        <li><span class="time">午後</span>梅田をおさんぽ</li>
+        <li><span class="time">夕方</span>梅田スカイビルから夕景🌇</li>
+        <li><span class="time">夜</span>道頓堀で夕ごはん🐙</li>
+        <li><span class="time">21:30頃</span>この日のホテル（新大阪）へ</li>
+      </ul>
+    </div>
 
-      /* ---------- メッセージ ---------- */
-      .final { text-align: center; }
-      .final .seal { width: 92px; height: auto; margin: 4px auto 10px; display: block; }
-      .final h2 {
-        font-size: 1.6rem;
-        font-weight: 800;
-        margin: 0 0 18px;
-        color: var(--on-bg);
-        letter-spacing: 0.05em;
-      }
-      .letter {
-        background: var(--card);
-        color: var(--card-ink);
-        border-radius: 6px 22px 22px 22px;
-        box-shadow: var(--shadow);
-        padding: 34px 26px 30px;
-        text-align: left;
-        font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
-        position: relative;
-      }
-      .letter::before {
-        content: "";
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 10px;
-        border-radius: 22px 22px 0 0;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%231a151a'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(10 12) scale(0.8)' fill='%23ff8fab'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(72 58) scale(0.65)' fill='%23ff5c8a'/%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' transform='translate(84 8) scale(0.5)' fill='%23ffc2d4'/%3E%3Ccircle cx='52' cy='22' r='2.4' fill='%23ffffff'/%3E%3Ccircle cx='28' cy='58' r='2' fill='%23ffc2d4'/%3E%3Ccircle cx='58' cy='84' r='2.6' fill='%23ffafcc'/%3E%3Ccircle cx='102' cy='92' r='2' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='14' cy='96' r='2.2' fill='%23ffffff' fill-opacity='0.8'/%3E%3C/svg%3E");
-        background-size: 120px 120px;
-      }
-      .letter .dear {
-        font-size: 1.15rem;
-        font-weight: 700;
-        margin: 0 0 18px;
-      }
-      .letter p {
-        font-size: 1.05rem;
-        line-height: 2.1;
-        margin: 0 0 14px;
-      }
-      .letter .sign {
-        text-align: right;
-        font-size: 1.05rem;
-        font-weight: 700;
-        margin: 22px 0 0;
-      }
-      .btn-again {
-        appearance: none;
-        border: none;
-        background: transparent;
-        color: var(--on-bg-sub);
-        font-family: inherit;
-        font-size: 0.9rem;
-        font-weight: 700;
-        cursor: pointer;
-        margin-top: 26px;
-        min-height: 44px;
-        padding: 0 18px;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .step.active { animation: none; }
-        .shake { animation: none; }
-      }
-    </style>
-  </head>
-  <body>
-    <canvas id="snow" aria-hidden="true"></canvas>
-    <main>
-      <!-- 表紙 -->
-      <section class="step active" id="step-cover">
-        <div class="cover">
-          <svg class="cover-heart" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M50 86 C18 63 10 45 10 31 C10 17 20 8 33 8 C41 8 47 13 50 21 C53 13 59 8 67 8 C80 8 90 17 90 31 C90 45 82 63 50 86 Z" fill="#ff5c8a" stroke="#ffc2d4" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="34" cy="30" r="3.2" fill="#ffffff" opacity="0.9"/>
-            <circle cx="62" cy="42" r="2.4" fill="#ffc2d4"/>
-            <circle cx="52" cy="58" r="2" fill="#ffffff" opacity="0.75"/>
-          </svg>
-          <p class="to">FOR HARUNA</p>
-          <h1>クリスマスクイズ</h1>
-          <p class="lead">
-            ふたりにまつわるクイズが3問あるよ。<br />
-            ぜんぶ正解すると、<br />
-            ひみつのメッセージが開きます。
-          </p>
-          <button class="btn-start" id="btn-start" type="button">クイズをはじめる</button>
-        </div>
-      </section>
+    <div class="day">
+      <div class="day-head">
+        <span class="day-date">3/20</span><span class="day-dow">土</span>
+        <span class="day-title">最終日、おみやげの日</span>
+      </div>
+      <ul>
+        <li><span class="time">昼</span>梅田でランチ＆お土産さがし🎁</li>
+        <li><span class="time">16:00頃</span>新大阪へ移動</li>
+        <li><span class="time">19:00</span>新大阪で解散👋 またね</li>
+      </ul>
+    </div>
+  </section>
 
-      <!-- Q1 -->
-      <section class="step" id="step-q1">
-        <div class="progress" aria-hidden="true">
-          <span class="label">QUIZ</span>
-          <span class="dot done"></span><span class="dot"></span><span class="dot"></span>
-        </div>
-        <div class="card" id="card-q1">
-          <span class="q-num">Q1</span>
-          <p class="q-text">ぼくたちの記念日は？</p>
-          <p class="q-hint">4つの数字ダイヤルで、記念日の月日を合わせてね。はじめの2つが月、あとの2つが日だよ。10の位は「0」と「1」の2つだけだよ。</p>
-          <div class="dial-box">
-            <div class="dials digits">
-              <div class="dial-pair-wrap">
-                <div class="dial-pair">
-                  <div class="wheel" data-wheel="q1a"></div>
-                  <div class="wheel" data-wheel="q1b"></div>
-                </div>
-                <span class="unit-label">月</span>
-              </div>
-              <div class="dial-sep" aria-hidden="true">/</div>
-              <div class="dial-pair-wrap">
-                <div class="dial-pair">
-                  <div class="wheel" data-wheel="q1c"></div>
-                  <div class="wheel" data-wheel="q1d"></div>
-                </div>
-                <span class="unit-label">日</span>
-              </div>
-            </div>
-            <div><span class="dial-read" id="read-q1">01 / 01（1月1日）</span></div>
-            <p class="dial-help">たとえば1月5日なら「0・1・0・5」。数字を上下にスライドするか、▲▼ボタンで動かしてね。</p>
-          </div>
-          <p class="feedback" id="fb-q1" aria-live="polite"></p>
-          <button class="btn-check" id="check-q1" type="button">これにする！</button>
-        </div>
-      </section>
+  <section>
+    <h2>🏨 とまるホテル</h2>
 
-      <!-- Q2 -->
-      <section class="step" id="step-q2">
-        <div class="progress" aria-hidden="true">
-          <span class="label">QUIZ</span>
-          <span class="dot done"></span><span class="dot done"></span><span class="dot"></span>
-        </div>
-        <div class="card" id="card-q2">
-          <span class="q-num">Q2</span>
-          <p class="q-text">たかくんははるちゃんのことが？</p>
-          <p class="q-hint">こころのままに選んでね。</p>
-          <div class="choices">
-            <button class="choice" type="button" data-answer="suki">すき</button>
-            <button class="choice" type="button" data-answer="daisuki">だいすき</button>
-            <button class="choice" type="button" data-answer="meccha">だいだいだいすき🫶</button>
-          </div>
-          <p class="feedback" id="fb-q2" aria-live="polite"></p>
-        </div>
-      </section>
+    <div class="hotel">
+      <span class="nights">3/17・18 の2泊</span>
+      <div class="name">ザ パーク フロント ホテル アット ユニバーサル・スタジオ・ジャパン</div>
+      <div class="meta">USJの目の前。パークで遊んだ日もすぐ帰れるよ。</div>
+    </div>
 
-      <!-- Q3 -->
-      <section class="step" id="step-q3">
-        <div class="progress" aria-hidden="true">
-          <span class="label">QUIZ</span>
-          <span class="dot done"></span><span class="dot done"></span><span class="dot done"></span>
-        </div>
-        <div class="card" id="card-q3">
-          <span class="q-num">Q3</span>
-          <p class="q-text">ぼくのこと、だいすき？</p>
-          <p class="q-hint">最後の質問。こころのままに選んでね。</p>
-          <div class="choices">
-            <button class="choice" type="button" data-answer="daisuki">だいすき</button>
-            <button class="choice" type="button" data-answer="futsu">ふつう</button>
-            <button class="choice" type="button" data-answer="chotto">ちょっとだけ</button>
-          </div>
-          <p class="feedback" id="fb-q3" aria-live="polite"></p>
-        </div>
-      </section>
+    <div class="hotel">
+      <span class="nights">3/19 の1泊</span>
+      <div class="name">コートヤード・バイ・マリオット新大阪ステーション</div>
+      <div class="meta">新大阪駅のすぐそば。最終日の移動もらくらく。</div>
+    </div>
+  </section>
 
-      <!-- メッセージ -->
-      <section class="step" id="step-final">
-        <div class="final">
-          <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M50 86 C18 63 10 45 10 31 C10 17 20 8 33 8 C41 8 47 13 50 21 C53 13 59 8 67 8 C80 8 90 17 90 31 C90 45 82 63 50 86 Z" fill="#ff5c8a" stroke="#ffc2d4" stroke-width="3" stroke-linejoin="round"/>
-          </svg>
-          <h2>全問正解！</h2>
-          <div class="letter">
-            <p class="dear">メリークリスマス🎄</p>
-            <p>けっこうあっという間だったね！</p>
-            <p>ちょっと遠いけど、いつも一緒にいてくれるから寂しくないよ！</p>
-            <p>これからもずっと一緒にいようね🫶</p>
-            <p class="sign">たかくんより</p>
-          </div>
-          <button class="btn-again" id="btn-again" type="button">もう一度はじめから</button>
-        </div>
-      </section>
-    </main>
-
-    <script>
-      (function () {
-        "use strict";
-
-        /* ---------- ステップ遷移 ---------- */
-        var steps = ["step-cover", "step-q1", "step-q2", "step-q3", "step-final"];
-        function goTo(id) {
-          steps.forEach(function (s) {
-            document.getElementById(s).classList.toggle("active", s === id);
-          });
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        document.getElementById("btn-start").addEventListener("click", function () {
-          goTo("step-q1");
-        });
-        document.getElementById("btn-again").addEventListener("click", function () {
-          goTo("step-cover");
-        });
-
-        /* ---------- ドラムピッカー ---------- */
-        var ITEM_H = 60;
-        function range(from, to) {
-          var a = [];
-          for (var i = from; i <= to; i++) a.push(i);
-          return a;
-        }
-        var wheelDefs = {
-          q1a: { values: range(0, 1), initial: 0 },
-          q1b: { values: range(0, 9), initial: 1 },
-          q1c: { values: range(0, 1), initial: 0 },
-          q1d: { values: range(0, 9), initial: 1 }
-        };
-        var wheels = {};
-
-        function buildWheel(name) {
-          var def = wheelDefs[name];
-          var root = document.querySelector('[data-wheel="' + name + '"]');
-          var up = document.createElement("button");
-          up.type = "button";
-          up.className = "wheel-arrow";
-          up.setAttribute("aria-label", "前の数字へ");
-          up.textContent = "▲";
-          var viewport = document.createElement("div");
-          viewport.className = "wheel-viewport";
-          var list = document.createElement("div");
-          list.className = "wheel-list";
-          var padTop = document.createElement("div");
-          padTop.className = "wheel-pad";
-          list.appendChild(padTop);
-          def.values.forEach(function (v, i) {
-            var item = document.createElement("div");
-            item.className = "wheel-item";
-            item.textContent = String(v);
-            item.addEventListener("click", function () {
-              scrollToIndex(name, i, true);
-            });
-            list.appendChild(item);
-          });
-          var padBottom = document.createElement("div");
-          padBottom.className = "wheel-pad";
-          list.appendChild(padBottom);
-          viewport.appendChild(list);
-          var down = document.createElement("button");
-          down.type = "button";
-          down.className = "wheel-arrow";
-          down.setAttribute("aria-label", "次の数字へ");
-          down.textContent = "▼";
-          root.appendChild(up);
-          root.appendChild(viewport);
-          root.appendChild(down);
-
-          var w = { name: name, def: def, list: list, index: 0, raf: 0 };
-          wheels[name] = w;
-
-          function currentIndex() {
-            var idx = Math.round(list.scrollTop / ITEM_H);
-            if (idx < 0) idx = 0;
-            if (idx > def.values.length - 1) idx = def.values.length - 1;
-            return idx;
-          }
-          function paint() {
-            var idx = currentIndex();
-            w.index = idx;
-            var items = list.querySelectorAll(".wheel-item");
-            items.forEach(function (el, i) {
-              el.classList.toggle("selected", i === idx);
-            });
-            updateReads();
-          }
-          list.addEventListener("scroll", function () {
-            /* 横方向には絶対にずらさない */
-            if (list.scrollLeft !== 0) list.scrollLeft = 0;
-            if (w.raf) cancelAnimationFrame(w.raf);
-            w.raf = requestAnimationFrame(paint);
-          });
-
-          function step(dir) {
-            var next = w.index + dir;
-            if (next < 0) next = def.values.length - 1;
-            if (next > def.values.length - 1) next = 0;
-            scrollToIndex(name, next, true);
-          }
-          w.step = step;
-
-          /* ▲▼ボタン：タップで1つ、長押しで連続 */
-          function bindArrow(btn, dir) {
-            var holdTimer = 0;
-            var holdInterval = 0;
-            var holdFired = false;
-            function endHold() {
-              if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
-              if (holdInterval) { clearInterval(holdInterval); holdInterval = 0; }
-            }
-            btn.addEventListener("pointerdown", function () {
-              holdFired = false;
-              endHold();
-              holdTimer = setTimeout(function () {
-                holdFired = true;
-                step(dir);
-                holdInterval = setInterval(function () { step(dir); }, 110);
-              }, 380);
-            });
-            btn.addEventListener("pointerup", endHold);
-            btn.addEventListener("pointerleave", endHold);
-            btn.addEventListener("pointercancel", endHold);
-            btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-            btn.addEventListener("click", function () {
-              if (holdFired) { holdFired = false; return; }
-              step(dir);
-            });
-          }
-          bindArrow(up, -1);
-          bindArrow(down, 1);
-
-          /* マウスホイール：上下だけで1つずつ送る */
-          var lastWheelAt = 0;
-          viewport.addEventListener("wheel", function (e) {
-            e.preventDefault();
-            var now = Date.now();
-            if (now - lastWheelAt < 110) return;
-            lastWheelAt = now;
-            step(e.deltaY > 0 ? 1 : -1);
-          }, { passive: false });
-
-          /* マウスのドラッグ：縦の動きだけを拾う（横は無視） */
-          var dragId = null;
-          var dragStartY = 0;
-          var dragStartTop = 0;
-          var suppressClick = false;
-          list.addEventListener("pointerdown", function (e) {
-            if (e.pointerType !== "mouse") return;
-            dragId = e.pointerId;
-            dragStartY = e.clientY;
-            dragStartTop = list.scrollTop;
-            try { list.setPointerCapture(dragId); } catch (err) {}
-          });
-          list.addEventListener("pointermove", function (e) {
-            if (dragId === null || e.pointerId !== dragId) return;
-            var dy = e.clientY - dragStartY;
-            if (Math.abs(dy) > 6) suppressClick = true;
-            list.scrollTop = dragStartTop - dy;
-            if (list.scrollLeft !== 0) list.scrollLeft = 0;
-          });
-          function endDrag(e) {
-            if (dragId === null || e.pointerId !== dragId) return;
-            dragId = null;
-            var idx = currentIndex();
-            scrollToIndex(name, idx, true);
-            setTimeout(function () { suppressClick = false; }, 50);
-          }
-          list.addEventListener("pointerup", endDrag);
-          list.addEventListener("pointercancel", endDrag);
-          list.addEventListener("click", function (e) {
-            if (suppressClick) {
-              e.stopPropagation();
-              e.preventDefault();
-              suppressClick = false;
-            }
-          }, true);
-
-          var startIdx = def.values.indexOf(def.initial);
-          requestAnimationFrame(function () {
-            list.scrollTop = startIdx * ITEM_H;
-            paint();
-          });
-        }
-
-        function scrollToIndex(name, i, smooth) {
-          var w = wheels[name];
-          w.list.scrollTo({ top: i * ITEM_H, behavior: smooth ? "smooth" : "auto" });
-          w.index = i;
-          var items = w.list.querySelectorAll(".wheel-item");
-          items.forEach(function (el, j) {
-            el.classList.toggle("selected", j === i);
-          });
-          updateReads();
-        }
-
-        function wheelValue(name) {
-          var w = wheels[name];
-          return w.def.values[w.index];
-        }
-
-        function updateReads() {
-          if (wheels.q1a && wheels.q1b && wheels.q1c && wheels.q1d) {
-            var code1 = [wheelValue("q1a"), wheelValue("q1b"), wheelValue("q1c"), wheelValue("q1d")].join("");
-            var mm = parseInt(code1.slice(0, 2), 10);
-            var dd = parseInt(code1.slice(2, 4), 10);
-            document.getElementById("read-q1").textContent =
-              code1.slice(0, 2) + " / " + code1.slice(2, 4) + "（" + mm + "月" + dd + "日）";
-          }
-        }
-
-        Object.keys(wheelDefs).forEach(buildWheel);
-
-        /* ---------- 判定 ---------- */
-        function openXPost(text) {
-          var url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
-          window.open(url, "_blank");
-        }
-        function fail(cardId, fbId, msg, xText) {
-          var fb = document.getElementById(fbId);
-          fb.textContent = msg;
-          fb.classList.remove("ok");
-          var card = document.getElementById(cardId);
-          card.classList.remove("shake");
-          void card.offsetWidth;
-          card.classList.add("shake");
-          if (xText) openXPost(xText);
-        }
-        function pass(fbId, nextId, msg) {
-          var fb = document.getElementById(fbId);
-          fb.textContent = msg || "正解！";
-          fb.classList.add("ok");
-          setTimeout(function () { goTo(nextId); }, 900);
-        }
-
-        document.getElementById("check-q1").addEventListener("click", function () {
-          if (
-            wheelValue("q1a") === 1 &&
-            wheelValue("q1b") === 0 &&
-            wheelValue("q1c") === 1 &&
-            wheelValue("q1d") === 9
-          ) {
-            pass("fb-q1", "step-q2", "正解！10月19日、覚えててくれてうれしい。");
-          } else {
-            fail("card-q1", "fb-q1", "ちがうみたい…もう一度思い出してみて。", "🎄記念日忘れてごめんね🥺");
-          }
-        });
-
-        document.querySelectorAll("#step-q2 .choice").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var ans = btn.getAttribute("data-answer");
-            if (ans === "meccha") {
-              btn.classList.add("correct");
-              pass("fb-q2", "step-q3", "正解！だいだいだいすき🫶");
-            } else if (ans === "suki") {
-              fail("card-q2", "fb-q2", "すき、だけ？もっと上があるはず。", "私のことすき？");
-            } else if (ans === "daisuki") {
-              fail("card-q2", "fb-q2", "だいすき、でもまだ足りないかも。", "私のことすき？");
-            }
-          });
-        });
-
-        document.querySelectorAll("#step-q3 .choice").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var ans = btn.getAttribute("data-answer");
-            if (ans === "daisuki") {
-              btn.classList.add("correct");
-              pass("fb-q3", "step-final", "正解！ぼくもだいすき。");
-            } else if (ans === "futsu") {
-              fail("card-q3", "fb-q3", "ふつう…？もう一度選んでみて。", "たかくん泣かせちゃう😭");
-            } else if (ans === "chotto") {
-              fail("card-q3", "fb-q3", "ちょっとだけ…？もう一度選んでみて。", "たかくんさびしいです😔");
-            }
-          });
-        });
-
-        /* ---------- 雪 ---------- */
-        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!reduceMotion) {
-          var canvas = document.getElementById("snow");
-          var ctx = canvas.getContext("2d");
-          var flakes = [];
-          var W = 0, H = 0;
-          function resize() {
-            W = canvas.width = window.innerWidth;
-            H = canvas.height = window.innerHeight;
-          }
-          resize();
-          window.addEventListener("resize", resize);
-          var COUNT = Math.min(90, Math.floor(window.innerWidth / 5));
-          for (var i = 0; i < COUNT; i++) {
-            flakes.push({
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-              r: 1 + Math.random() * 2.4,
-              s: 0.4 + Math.random() * 1.1,
-              drift: Math.random() * Math.PI * 2,
-              driftSpeed: 0.004 + Math.random() * 0.01
-            });
-          }
-          (function tick() {
-            ctx.clearRect(0, 0, W, H);
-            ctx.fillStyle = "rgba(255,255,255,0.85)";
-            flakes.forEach(function (f) {
-              f.y += f.s;
-              f.drift += f.driftSpeed;
-              f.x += Math.sin(f.drift) * 0.5;
-              if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
-              if (f.x > W + 6) f.x = -6;
-              if (f.x < -6) f.x = W + 6;
-              ctx.beginPath();
-              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              ctx.fill();
-            });
-            requestAnimationFrame(tick);
-          })();
-        }
-      })();
-    </script>
-  </body>
+  <footer>
+    <div class="msg">
+      ずっと楽しみにしてた旅行だね。<br>
+      まだ先だけど、それまで一緒にわくわくしてようね🫶
+      <div class="sign">たかくんより</div>
+    </div>
+    <div class="tiny">このページは、クリスマスのクイズのQRから開けるよ🎄→✈️</div>
+  </footer>
+</div>
+<script>
+  (function(){
+    var target = new Date(2027, 2, 17, 12, 30, 0);
+    var now = new Date();
+    var days = Math.ceil((target - now) / 86400000);
+    var num = document.getElementById('cd-num');
+    var label = document.getElementById('cd-label');
+    if (days > 0) {
+      num.textContent = 'あと ' + days + ' 日';
+      label.textContent = '2027年3月17日の合流まで';
+    } else if (days === 0) {
+      num.textContent = '今日だよ！';
+      label.textContent = 'いよいよ出発💕';
+    } else {
+      num.textContent = 'ありがとう💕';
+      label.textContent = '旅行はおわりました';
+    }
+  })();
+</script>
+</body>
 </html>
